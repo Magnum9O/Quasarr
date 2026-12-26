@@ -79,6 +79,10 @@ def forget_receipts(shared_state, package_id, skip=None):
     for name, module in _job_modules().items():
         if name != skip:
             module.forget_receipt(shared_state, package_id)
+    if skip != "jdownloader":
+        from quasarr.downloads.packages.unseen import forget_submission
+
+        forget_submission(shared_state, package_id)
 
 
 def mixed_mode(shared_state):

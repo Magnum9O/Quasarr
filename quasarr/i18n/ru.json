@@ -923,6 +923,7 @@
   "Choose a downloader first.": "Сначала выберите загрузчик.",
   "JDownloader is unavailable.": "JDownloader недоступен.",
   "JDownloader did not accept the links.": "JDownloader не принимает ссылки.",
+  "JDownloader accepted the links but never listed the package.": "JDownloader принял ссылки, но пакет так и не появился в списке.",
   "Not connected": "Нет подключения",
   "Not set up": "Не настроено",
   "The previous download is still being removed. Try again later.": "Предыдущая загрузка все еще удаляется. Попробуйте еще раз позже.",

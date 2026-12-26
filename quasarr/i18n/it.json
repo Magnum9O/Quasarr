@@ -923,6 +923,7 @@
   "Choose a downloader first.": "Scegli prima un downloader.",
   "JDownloader is unavailable.": "JDownloader non è disponibile.",
   "JDownloader did not accept the links.": "JDownloader non ha accettato i link.",
+  "JDownloader accepted the links but never listed the package.": "JDownloader ha accettato i link, ma non ha mai mostrato il pacchetto.",
   "Not connected": "Non connesso",
   "Not set up": "Da configurare",
   "The previous download is still being removed. Try again later.": "Il download precedente è ancora in fase di rimozione. Riprova più tardi.",

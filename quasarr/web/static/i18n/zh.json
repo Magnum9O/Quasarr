@@ -1323,6 +1323,7 @@
   "JDownloader import root": "JDownloader 导入根",
   "JDownloader is unavailable.": "JDownloader号无法使用。",
   "JDownloader did not accept the links.": "JDownloader没有接受链接。",
+  "JDownloader accepted the links but never listed the package.": "JDownloader 已接受链接，但从未列出该下载包。",
   "Waiting to retry": "等待重试",
   "Removal pending": "待删除",
   "Queued": "排队中",

@@ -1323,6 +1323,7 @@
   "JDownloader import root": "Raíz de importación de JDownloader",
   "JDownloader is unavailable.": "JDownloader no está disponible.",
   "JDownloader did not accept the links.": "JDownloader no aceptó los enlaces.",
+  "JDownloader accepted the links but never listed the package.": "JDownloader aceptó los enlaces, pero nunca mostró el paquete.",
   "Waiting to retry": "Esperando para reintentar",
   "Removal pending": "Eliminación pendiente",
   "Queued": "En cola",

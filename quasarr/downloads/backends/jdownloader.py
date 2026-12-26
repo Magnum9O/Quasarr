@@ -20,12 +20,17 @@ from quasarr.downloads.packages.jd_status import (
     get_links_status,
     is_quasarr_package,
 )
+from quasarr.downloads.packages.unseen import (
+    expired_submissions,
+    forget_submission,
+    remember_submission,
+)
 from quasarr.i18n import LogMessage, translate
 from quasarr.providers.jd_cache import JDPackageCache
 from quasarr.providers.log import debug, info, trace, trace_enabled
 
 
-def _snapshot(device, cache, advance):
+def _snapshot(shared_state, device, cache, advance):
     packages = []
 
     # === LINKGRABBER PACKAGES ===
@@ -270,6 +275,30 @@ def _snapshot(device, cache, advance):
             "is_stopped": not linkgrabber_collecting,
         }
 
+    # === ACCEPTED PACKAGES THAT NEVER SHOWED UP ===
+    if (
+        advance
+        and not cache.stale
+        and cache.read_failed is not True
+        and cache.collection_check_failed is not True
+    ):
+        from quasarr.downloads import fail
+
+        for lost_id, lost_title in expired_submissions(
+            shared_state,
+            [*linkgrabber_packages, *downloader_packages],
+            [*linkgrabber_links, *downloader_links],
+            linkgrabber_collecting,
+        ):
+            fail(
+                lost_title,
+                lost_id,
+                shared_state,
+                reason=LogMessage(
+                    "JDownloader accepted the links but never listed the package."
+                ),
+            )
+
     # === AUTO-START QUASARR PACKAGES ===
     if (
         advance
@@ -480,6 +509,8 @@ class JDownloaderBackend:
                 forget_receipts(self.shared_state, package_id)
                 response = add_links(device)
                 accepted = bool(response)
+                if accepted:
+                    remember_submission(self.shared_state, package_id, request.title)
                 return response
             finally:
                 with selection_lock:
@@ -525,10 +556,15 @@ class JDownloaderBackend:
         if last_known:
             device = self.shared_state.values.get("device") or None
             cache = JDPackageCache(device, last_known=True)
-            snapshot = _snapshot(device, cache, advance)
+            snapshot = _snapshot(self.shared_state, device, cache, advance)
             if cache.stale:
                 # Never mix a partial read with the last complete one.
-                return _snapshot(None, JDPackageCache(None, last_known=True), False)
+                return _snapshot(
+                    self.shared_state,
+                    None,
+                    JDPackageCache(None, last_known=True),
+                    False,
+                )
             cache.remember()
             return snapshot
         if cache is None:
@@ -536,7 +572,7 @@ class JDownloaderBackend:
             if not device:
                 return Snapshot([], [], available=False)
             cache = JDPackageCache(device)
-        return _snapshot(cache.device, cache, advance)
+        return _snapshot(self.shared_state, cache.device, cache, advance)
 
     def contains(self, package_id):
         from quasarr.downloads.backends import mixed_mode
@@ -563,6 +599,8 @@ class JDownloaderBackend:
         title=None,
         local_rows=(),
     ):
+        # A cancelled package must not come back as failed.
+        forget_submission(self.shared_state, package_id)
         device = self._device()
         if not device:
             return False

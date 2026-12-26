@@ -40,6 +40,7 @@ class JDownloaderBackendTests(unittest.TestCase):
         self.device.downloads.query_links.return_value = []
         self.device.extraction.get_archive_info.return_value = []
         self.state = SimpleNamespace(
+            get_db=Mock(**{"return_value.retrieve_all_titles.return_value": []}),
             values={"device": self.device},
             get_device=lambda: self.device,
             run_device_request=lambda _, send, **__: send(self.device),
@@ -297,7 +298,10 @@ class JDownloaderBackendTests(unittest.TestCase):
         ]
         failed.retrieve_all_titles.return_value = []
         protected.retrieve.return_value = failed.retrieve.return_value = None
-        self.state.get_db.side_effect = {"protected": protected, "failed": failed}.get
+        self.state.get_db.side_effect = lambda name: {
+            "protected": protected,
+            "failed": failed,
+        }.get(name, Mock())
 
         with (
             patch(

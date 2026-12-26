@@ -1323,6 +1323,7 @@
   "JDownloader import root": "Racine d’import JDownloader",
   "JDownloader is unavailable.": "JDownloader n’est pas disponible.",
   "JDownloader did not accept the links.": "JDownloader n’a pas accepté les liens.",
+  "JDownloader accepted the links but never listed the package.": "JDownloader a accepté les liens, mais n’a jamais affiché le paquet.",
   "Waiting to retry": "En attente d’une nouvelle tentative",
   "Removal pending": "Suppression en attente",
   "Queued": "En file d’attente",

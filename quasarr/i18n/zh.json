@@ -923,6 +923,7 @@
   "Choose a downloader first.": "首先选择下载器。",
   "JDownloader is unavailable.": "JDownloader号无法使用。",
   "JDownloader did not accept the links.": "JDownloader没有接受链接。",
+  "JDownloader accepted the links but never listed the package.": "JDownloader 已接受链接，但从未列出该下载包。",
   "Not connected": "未连接",
   "Not set up": "未设置",
   "The previous download is still being removed. Try again later.": "上次下载仍被删除。稍后再试。",

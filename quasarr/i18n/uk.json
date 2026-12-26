@@ -923,6 +923,7 @@
   "Choose a downloader first.": "Спочатку виберіть інструмент звантаження.",
   "JDownloader is unavailable.": "JDownloader недоступний.",
   "JDownloader did not accept the links.": "JDownloader не прийняв посилання.",
+  "JDownloader accepted the links but never listed the package.": "JDownloader прийняв посилання, але пакунок так і не з’явився у списку.",
   "Not connected": "Немає з’єднання",
   "Not set up": "Не налаштовано",
   "The previous download is still being removed. Try again later.": "Попередній звантаження все ще буде вилучено. Спробуйте ще раз пізніше.",

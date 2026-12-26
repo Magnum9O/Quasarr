@@ -1323,6 +1323,7 @@
   "JDownloader import root": "Корінь імпорту JDownloader",
   "JDownloader is unavailable.": "JDownloader недоступний.",
   "JDownloader did not accept the links.": "JDownloader не прийняв посилання.",
+  "JDownloader accepted the links but never listed the package.": "JDownloader прийняв посилання, але пакунок так і не з’явився у списку.",
   "Waiting to retry": "Очікування на повторну спробу",
   "Removal pending": "Вилучення з черги",
   "Queued": "У черзі",
